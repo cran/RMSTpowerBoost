@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>User Guide for the RMSTpowerBoost Shiny Application</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<style type="text/css">detaiks.chunk-details > summary.chunk-summary {
+text-align: right;
+}
+details.chunk-details[open] > summary.chunk-summary::after {
+content: "Hide";
+}
+details.chunk-details[open] > summary.chunk-summary > span.chunk-summary-text {
+display: none;
+}
+</style>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">User Guide for the RMSTpowerBoost Shiny
+Application</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+<li><a href="#workflow-overview" id="toc-workflow-overview">Workflow
+Overview</a></li>
+<li><a href="#sidebar-controls" id="toc-sidebar-controls">Sidebar
+Controls</a>
+<ul>
+<li><a href="#step-1.-data-source" id="toc-step-1.-data-source">Step 1.
+Data Source</a></li>
+<li><a href="#step-2.-generation" id="toc-step-2.-generation">Step 2.
+Generation</a></li>
+<li><a href="#step-2.-mice-cleaning" id="toc-step-2.-mice-cleaning">Step
+2. MICE / Cleaning</a></li>
+<li><a href="#step-3.-model-and-mapping" id="toc-step-3.-model-and-mapping">Step 3. Model and Mapping</a></li>
+<li><a href="#step-4.-analysis" id="toc-step-4.-analysis">Step 4.
+Analysis</a></li>
+</ul></li>
+<li><a href="#main-panel-tabs" id="toc-main-panel-tabs">Main Panel
+Tabs</a>
+<ul>
+<li><a href="#pipeline" id="toc-pipeline">Pipeline</a></li>
+<li><a href="#data" id="toc-data">Data</a></li>
+<li><a href="#summary" id="toc-summary">Summary</a></li>
+<li><a href="#km-plot" id="toc-km-plot">KM Plot</a></li>
+<li><a href="#analysis" id="toc-analysis">Analysis</a></li>
+<li><a href="#run-log" id="toc-run-log">Run Log</a></li>
+<li><a href="#about" id="toc-about">About</a></li>
+</ul></li>
+<li><a href="#export-behavior" id="toc-export-behavior">Export
+Behavior</a></li>
+</ul>
+</div>
+
+<div id="introduction" class="section level1">
+<h1>Introduction</h1>
+<p>This vignette documents the <code>RMSTpowerBoost</code> Shiny
+application. The app supports analyses based on uploaded pilot data or
+data generated inside the app.</p>
+</div>
+<div id="workflow-overview" class="section level1">
+<h1>Workflow Overview</h1>
+<p>The sidebar holds the setup and analysis controls, and the main panel
+shows the resulting outputs.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Step 1. Data Source:</strong> choose whether to generate a
+dataset inside the app or upload pilot data from disk.</li>
+<li><strong>Step 2. Generation or Cleaning:</strong> generated-data
+users define a simulation recipe; upload users resolve missingness
+through dropping and/or MICE imputation.</li>
+<li><strong>Step 3. Model and Mapping:</strong> select the RMST model
+and map the required columns.</li>
+<li><strong>Step 4. Analysis:</strong> choose the target quantity,
+calculation method, and tuning parameters, then run the analysis.</li>
+<li><strong>Review outputs:</strong> inspect the data, diagnostics, KM
+plot, analysis tables, and run log.</li>
+<li><strong>Export results:</strong> after a successful run, download an
+HTML or PDF report. Generated datasets can also be exported from the
+<code>Data</code> tab.</li>
+</ol>
+<hr />
+</div>
+<div id="sidebar-controls" class="section level1">
+<h1>Sidebar Controls</h1>
+<p>The sidebar is divided into numbered workflow sections.</p>
+<div id="step-1.-data-source" class="section level2">
+<h2>Step 1. Data Source</h2>
+<ul>
+<li><code>Generate Data</code> opens an in-app recipe builder for
+synthetic pilot datasets.</li>
+<li><code>Upload Pilot Data</code> accepts <code>.csv</code>,
+<code>.txt</code>, <code>.tsv</code>, <code>.rds</code>, and
+<code>.RData</code> files.</li>
+<li>Upload mode also exposes a downloadable template and a built-in test
+dataset loader.</li>
+<li>Each step has explicit <code>Confirm</code> and <code>Reset</code>
+buttons; there is also a <code>Reset</code> button for the full app at
+the top.</li>
+</ul>
+</div>
+<div id="step-2.-generation" class="section level2">
+<h2>Step 2. Generation</h2>
+<p>When <code>Generate Data</code> is selected, the app opens a two-part
+generator:</p>
+<ul>
+<li><code>1A. Covariate Builder</code> defines continuous or categorical
+covariates, their distributions, optional transforms, and
+coefficients.</li>
+<li><code>1B. Event Time Settings</code> sets the simulated sample size,
+allocation ratio, treatment effect, event-time model, target censoring,
+baseline parameters, and optional seed.</li>
+<li>Generated datasets can later be downloaded in CSV, TXT, TSV, RDS, or
+RData format from the <code>Data</code> tab.</li>
+</ul>
+</div>
+<div id="step-2.-mice-cleaning" class="section level2">
+<h2>Step 2. MICE / Cleaning</h2>
+<p>When upload mode is used, the app inserts a cleaning stage before
+model fitting.</p>
+<ul>
+<li>Missing values can be handled by dropping rows/columns, MICE
+imputation, or a combined pipeline.</li>
+<li>The cleaning panel records what was dropped, whether MICE ran, and
+whether unresolved missingness remains.</li>
+<li>If cleaning still leaves missing values, the app directs the user to
+the <code>Run Log</code> tab rather than proceeding silently.</li>
+</ul>
+</div>
+<div id="step-3.-model-and-mapping" class="section level2">
+<h2>Step 3. Model and Mapping</h2>
+<p>The current model choices are:</p>
+<ul>
+<li><code>Linear IPCW Model</code></li>
+<li><code>Additive Stratified Model</code></li>
+<li><code>Multiplicative Stratified Model</code></li>
+<li><code>Semiparametric (GAM) Model</code></li>
+<li><code>Dependent Censoring Model</code></li>
+</ul>
+<p>After model selection, the app asks for the required column mappings.
+Depending on the model, this may include:</p>
+<ul>
+<li>time-to-event and event-status variables</li>
+<li>treatment arm</li>
+<li>stratification variable</li>
+<li>linear covariates</li>
+<li>smooth covariates for the GAM model</li>
+</ul>
+</div>
+<div id="step-4.-analysis" class="section level2">
+<h2>Step 4. Analysis</h2>
+<p>The analysis panel collects the study-design inputs:</p>
+<ul>
+<li><code>Truncation Time</code></li>
+<li><code>Target Quantity</code>: <code>Power</code> or
+<code>Sample Size</code></li>
+<li><code>Significance Level (alpha)</code></li>
+<li><code>Calculation Method</code>: <code>Analytical</code> or
+<code>Repeated</code></li>
+</ul>
+<p>Model compatibility matters:</p>
+<ul>
+<li><code>Repeated</code> is the simulation-based route used in the app
+for bootstrap-style calculations.</li>
+<li><code>Analytical</code> is available only where the underlying
+package implements an analytic method.</li>
+<li>The GAM model requires <code>Repeated</code>; the app rejects
+analytical selection for GAM explicitly.</li>
+</ul>
+<p>The target-specific inputs then change automatically:</p>
+<ul>
+<li>For <code>Power</code>, enter comma-separated sample sizes.</li>
+<li>For <code>Sample Size</code>, set the target power.</li>
+<li>Under <code>Repeated</code>, also provide the number of replications
+and an optional seed.</li>
+</ul>
+<p>Before the <code>Run</code> button appears, the app shows a readiness
+checklist confirming that data, mapping, and target inputs are
+complete.</p>
+<hr />
+</div>
+</div>
+<div id="main-panel-tabs" class="section level1">
+<h1>Main Panel Tabs</h1>
+<p>The main panel contains the tabs listed below.</p>
+<div id="pipeline" class="section level2">
+<h2>Pipeline</h2>
+<p>This tab summarizes the current app state and is the landing page
+when the app opens or resets.</p>
+</div>
+<div id="data" class="section level2">
+<h2>Data</h2>
+<ul>
+<li>previews the active analysis dataset</li>
+<li>shows missingness-related outputs</li>
+<li>exposes generated-data export controls when the current dataset was
+created inside the app</li>
+</ul>
+</div>
+<div id="summary" class="section level2">
+<h2>Summary</h2>
+<ul>
+<li><code>Data Summary</code> reports basic structure and study
+characteristics</li>
+<li><code>Covariate Distributions</code> provides quick checks of scale,
+balance, and data quality</li>
+</ul>
+</div>
+<div id="km-plot" class="section level2">
+<h2>KM Plot</h2>
+<p>This tab displays exploratory Kaplan-Meier diagnostics derived from
+the current dataset.</p>
+</div>
+<div id="analysis" class="section level2">
+<h2>Analysis</h2>
+<p>This is the primary results tab. It includes:</p>
+<ul>
+<li><code>Key Results</code></li>
+<li><code>Power and Sample Size Results</code></li>
+<li><code>Analysis Summary</code></li>
+<li><code>Power vs. Sample Size</code></li>
+</ul>
+<p>For power calculations, the plot shows the estimated power at each
+requested sample size. For sample-size searches, it shows the search
+path together with the target-power reference line and the selected
+sample size.</p>
+</div>
+<div id="run-log" class="section level2">
+<h2>Run Log</h2>
+<p>This tab combines the data-cleaning log and the analysis log. It is
+the first place to inspect when validation fails, model fitting errors
+occur, or an imputation step leaves unresolved missingness.</p>
+</div>
+<div id="about" class="section level2">
+<h2>About</h2>
+<p>The <code>About</code> tab gives a short overview of the app and the
+package.</p>
+<hr />
+</div>
+</div>
+<div id="export-behavior" class="section level1">
+<h1>Export Behavior</h1>
+<p>After a successful analysis run, the sidebar reveals two report
+downloads:</p>
+<ul>
+<li><code>PDF</code></li>
+<li><code>HTML</code></li>
+</ul>
+<p>If the local environment does not have a full PDF toolchain
+available, the app falls back to a diagnostic PDF rather than failing
+silently. HTML export is also available directly from the same download
+row.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

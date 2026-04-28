@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Data Generation: Mechanisms and Examples</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<style type="text/css">detaiks.chunk-details > summary.chunk-summary {
+text-align: right;
+}
+details.chunk-details[open] > summary.chunk-summary::after {
+content: "Hide";
+}
+details.chunk-details[open] > summary.chunk-summary > span.chunk-summary-text {
+display: none;
+}
+</style>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Data Generation: Mechanisms and
+Examples</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#quick-start-with-rmst.sim" id="toc-quick-start-with-rmst.sim">Quick start with
+<code>rmst.sim()</code></a></li>
+<li><a href="#what-this-covers" id="toc-what-this-covers">What this
+covers</a>
+<ul>
+<li><a href="#recipe-skeleton" id="toc-recipe-skeleton">Recipe
+skeleton</a></li>
+</ul></li>
+<li><a href="#covariates" id="toc-covariates">Covariates</a></li>
+<li><a href="#treatment" id="toc-treatment">Treatment</a></li>
+<li><a href="#event-time-engines" id="toc-event-time-engines">Event-time
+engines</a></li>
+<li><a href="#censoring" id="toc-censoring">Censoring</a>
+<ul>
+<li><a href="#examples" id="toc-examples">Examples</a>
+<ul>
+<li><a href="#target-overall-censoring" id="toc-target-overall-censoring">Target overall censoring</a></li>
+<li><a href="#explicit-mix-administrative-random" id="toc-explicit-mix-administrative-random">Explicit mix (administrative
++ random)</a></li>
+<li><a href="#explicit-covariate-dependent-censoring" id="toc-explicit-covariate-dependent-censoring">Explicit
+<strong>covariate-dependent</strong> censoring</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#using-a-censoring-recipe-inside-a-full-simulation" id="toc-using-a-censoring-recipe-inside-a-full-simulation">Using a
+censoring recipe inside a full simulation</a></li>
+<li><a href="#worked-examples" id="toc-worked-examples">Worked
+examples</a>
+<ul>
+<li><a href="#example-1-aft-lognormal" id="toc-example-1-aft-lognormal">Example 1 — AFT Lognormal</a></li>
+<li><a href="#example-2-aft-weibull" id="toc-example-2-aft-weibull">Example 2 — AFT Weibull</a></li>
+<li><a href="#example-3-ph-exponential-single-segment" id="toc-example-3-ph-exponential-single-segment">Example 3 — PH
+Exponential (single segment)</a></li>
+<li><a href="#example-4-ph-piecewise-exponential-multi-segment" id="toc-example-4-ph-piecewise-exponential-multi-segment">Example 4 — PH
+Piecewise Exponential (multi-segment)</a></li>
+</ul></li>
+<li><a href="#generate-data-based-on-formula-event-censoring" id="toc-generate-data-based-on-formula-event-censoring">Generate data
+based on formula (event &amp; censoring)</a></li>
+<li><a href="#batch-generation-with-metadata" id="toc-batch-generation-with-metadata">Batch generation with
+metadata</a></li>
+<li><a href="#reproducibility-tips" id="toc-reproducibility-tips">Reproducibility tips</a></li>
+</ul>
+</div>
+
+<div id="quick-start-with-rmst.sim" class="section level1">
+<h1>Quick start with <code>rmst.sim()</code></h1>
+<p>For common settings — AFT or PH baseline, random censoring, and
+standard covariate distributions — <code>rmst.sim()</code> generates
+data from one function call. Use <code>covar_continuous()</code>,
+<code>covar_binary()</code>, and <code>covar_categorical()</code> to
+define covariates directly.</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>df &lt;- rmst.sim(
+  n              = 200,
+  model          = &quot;aft_lognormal&quot;,
+  baseline       = list(mu = 2.5, sigma = 0.6),
+  treat_effect   = -0.25,
+  covariates     = list(
+    covar_continuous(&quot;age&quot;,  mean = 62, sd = 10),
+    covar_binary(&quot;sex&quot;,      p = 0.45),
+    covar_continuous(&quot;x&quot;,    dist = &quot;lognormal&quot;, meanlog = 0, sdlog = 0.5)
+  ),
+  target_censoring = 0.25,
+  L    = 36,
+  seed = 42
+)
+
+print(df)
+── Simulated RMST Dataset ────────────────────────────────────
+  Model          : AFT Log-Normal 
+  N (total)      : 200  |  Arm 0: 108  |  Arm 1: 92
+  Events         : 150 (75.0%)
+  Censored       : 50 (25.0%)
+  Truncation time: 36  (stored as attribute)
+
+First 6 rows:
+       time status arm      age sex         x
+1  7.731940      1   1 55.73546   1 1.5633592
+2 23.370037      1   1 63.83643   0 0.5923551
+3 16.726338      1   0 53.64371   1 2.6796031
+4  5.139254      0   1 77.95281   1 0.8254587
+5 11.223345      1   0 65.29508   1 2.2866152
+6  6.159279      1   0 53.79532   1 2.1299667</code></pre>
+</details>
+<p>The result is a data frame of class <code>rmst_simdata</code>. Pass
+it directly to <code>rmst.power()</code> or <code>rmst.ss()</code>:</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>rmst.power(Surv(time, status) ~ age + sex + x,
+           data = df, arm = &quot;arm&quot;,
+           sample_sizes = c(100, 200, 300), L = 36)</code></pre>
+</details>
+<p>For designs requiring explicit covariate-dependent censoring or
+stratified assignment, use the full recipe system described below.</p>
+<hr />
+</div>
+<div id="what-this-covers" class="section level1">
+<h1>What this covers</h1>
+<p>We show how to construct a <strong>recipe</strong> (covariates (X),
+treatment (A), event time (Y), and censoring (C)), and then simulate
+datasets with <code>simulate_from_recipe()</code>. We also show batch
+generation via <code>generate_recipe_sets()</code> and how to read
+compact metadata back with <code>load_recipe_sets()</code>.</p>
+<p>The simulator takes a plain <strong>list</strong> as the recipe. No
+YAML is required.</p>
+<div id="recipe-skeleton" class="section level2">
+<h2>Recipe skeleton</h2>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>list(
+  n = 300,
+  covariates = list(defs = list(/* see Covariates */)),
+  treatment  = list(/* see Treatment */),
+  event_time = list(/* see Event-time engines */),
+  censoring  = list(/* see Censoring */),
+  seed = 42
+)</code></pre>
+</details>
+<hr />
+</div>
+</div>
+<div id="covariates" class="section level1">
+<h1>Covariates</h1>
+<p>Each covariate has a <code>name</code>, <code>type</code>
+(<code>&quot;continuous&quot;</code> or <code>&quot;categorical&quot;</code>), a
+<code>dist</code> with <code>params</code>, and optional
+<code>transform</code> steps applied after generation (e.g.,
+<code>&quot;center(a)&quot;</code>, <code>&quot;scale(b)&quot;</code>).</p>
+<p><strong>Available distributions</strong></p>
+<table>
+<colgroup>
+<col width="16%" />
+<col width="22%" />
+<col width="61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th><code>dist</code> (string)</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>continuous</td>
+<td><code>normal</code></td>
+<td><code>mean</code>, <code>sd</code></td>
+</tr>
+<tr class="even">
+<td>continuous</td>
+<td><code>lognormal</code></td>
+<td><code>meanlog</code>, <code>sdlog</code></td>
+</tr>
+<tr class="odd">
+<td>continuous</td>
+<td><code>gamma</code></td>
+<td><code>shape</code>, <code>scale</code></td>
+</tr>
+<tr class="even">
+<td>continuous</td>
+<td><code>weibull</code></td>
+<td><code>shape</code>, <code>scale</code></td>
+</tr>
+<tr class="odd">
+<td>continuous</td>
+<td><code>uniform</code></td>
+<td><code>min</code>, <code>max</code></td>
+</tr>
+<tr class="even">
+<td>continuous</td>
+<td><code>beta</code></td>
+<td><code>shape1</code>, <code>shape2</code></td>
+</tr>
+<tr class="odd">
+<td>continuous</td>
+<td><code>t</code></td>
+<td><code>df</code></td>
+</tr>
+<tr class="even">
+<td>categorical</td>
+<td><code>bernoulli</code></td>
+<td><code>p</code> (probability of 1)</td>
+</tr>
+<tr class="odd">
+<td>categorical</td>
+<td><code>categorical</code></td>
+<td><code>prob = c(...)</code>, <code>labels = c(...)</code> (opt.)</td>
+</tr>
+<tr class="even">
+<td>categorical</td>
+<td><code>ordinal</code></td>
+<td><code>prob = c(...)</code>, <code>labels = c(...)</code> (opt.)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example: define covariates</strong></p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>covs &lt;- list(
+  list(name=&quot;age&quot;,   type=&quot;continuous&quot;,  dist=&quot;normal&quot;,     params=list(mean=62, sd=10),
+       transform=c(&quot;center(60)&quot;,&quot;scale(10)&quot;)),
+  list(name=&quot;sex&quot;,   type=&quot;categorical&quot;, dist=&quot;bernoulli&quot;,  params=list(p=0.45)),
+  list(name=&quot;stage&quot;, type=&quot;categorical&quot;, dist=&quot;ordinal&quot;,
+       params=list(prob=c(0.3,0.5,0.2), labels=c(&quot;I&quot;,&quot;II&quot;,&quot;III&quot;))),
+  list(name=&quot;x&quot;,     type=&quot;continuous&quot;,  dist=&quot;lognormal&quot;,  params=list(meanlog=0, sdlog=0.6))
+)</code></pre>
+</details>
+<hr />
+</div>
+<div id="treatment" class="section level1">
+<h1>Treatment</h1>
+<p>Choose one <code>assignment</code>:</p>
+<table>
+<colgroup>
+<col width="12%" />
+<col width="26%" />
+<col width="61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assignment</th>
+<th>Key fields</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&quot;randomization&quot;</code></td>
+<td><code>allocation = &quot;a:b&quot;</code></td>
+<td>Bernoulli with probability (p_1 = a/(a+b)).</td>
+</tr>
+<tr class="even">
+<td><code>&quot;stratified&quot;</code></td>
+<td><code>allocation</code>, <code>stratify_by = c(...)</code></td>
+<td>Same allocation <strong>within</strong> each stratum defined by
+listed <strong>categorical</strong> covariates.</td>
+</tr>
+<tr class="odd">
+<td><code>&quot;logistic_ps&quot;</code></td>
+<td><code>ps_model = list(formula, beta)</code></td>
+<td>Treatment probability is <code>plogis(eta)</code> from the
+user-specified model.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<p>Randomization:</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>tr_rand &lt;- list(assignment=&quot;randomization&quot;, allocation=&quot;1:1&quot;)</code></pre>
+</details>
+<p>Stratified by <code>&quot;stage&quot;</code>:</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>tr_strat &lt;- list(assignment=&quot;stratified&quot;, allocation=&quot;2:1&quot;, stratify_by=c(&quot;stage&quot;))</code></pre>
+</details>
+<p>Logistic propensity:</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>tr_ps &lt;- list(
+  assignment = &quot;logistic_ps&quot;,
+  ps_model  = list(
+    formula = &quot;~ 1 + x + sex&quot;,
+    beta    = c(-0.3, 1.2, -0.6)  # (Intercept), x, sex
+  )
+)</code></pre>
+</details>
+<hr />
+</div>
+<div id="event-time-engines" class="section level1">
+<h1>Event-time engines</h1>
+<p>Let <code>Z</code> be treatment (0/1), <code>X</code> be covariates,
+and <code>eta</code> be the <strong>linear predictor</strong> (defined
+in <code>effects</code>, below). Supported engines and baseline
+parameterizations:</p>
+<table>
+<colgroup>
+<col width="11%" />
+<col width="11%" />
+<col width="25%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model (user-facing)</th>
+<th><code>model</code> value</th>
+<th>Baseline parameters</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AFT Lognormal</td>
+<td><code>&quot;aft_lognormal&quot;</code></td>
+<td><code>mu</code>, <code>sigma</code></td>
+<td><code>log(T) = mu + eta + sigma * epsilon</code>, with
+<code>epsilon ~ N(0, 1)</code>.</td>
+</tr>
+<tr class="even">
+<td>AFT Weibull</td>
+<td><code>&quot;aft_weibull&quot;</code></td>
+<td><code>shape</code>, <code>scale</code></td>
+<td>Baseline survival <code>S0(t) = exp(-(t/scale)^shape)</code> with an
+AFT shift via <code>eta</code>.</td>
+</tr>
+<tr class="odd">
+<td>AFT Log-Logistic</td>
+<td><code>&quot;aft_loglogistic&quot;</code></td>
+<td><code>shape</code>, <code>scale</code></td>
+<td>Log-logistic AFT model with
+<code>T = scale * exp(eta) * (U/(1-U))^(1/shape)</code>.</td>
+</tr>
+<tr class="even">
+<td>PH Exponential</td>
+<td><code>&quot;ph_pwexp&quot;</code></td>
+<td><code>rates = c(rate)</code>, <code>cuts = numeric(0)</code></td>
+<td>Piecewise exponential with a <strong>single</strong> segment is
+exponential.</td>
+</tr>
+<tr class="odd">
+<td>PH Weibull</td>
+<td><code>&quot;ph_weibull&quot;</code></td>
+<td><code>shape</code>, <code>scale</code></td>
+<td>Proportional hazards with a Weibull baseline.</td>
+</tr>
+<tr class="even">
+<td>PH Gompertz</td>
+<td><code>&quot;ph_gompertz&quot;</code></td>
+<td><code>rate</code>, <code>gamma</code></td>
+<td>Hazard <code>h(t) = rate * exp(gamma * t)</code>.</td>
+</tr>
+<tr class="odd">
+<td>PH Piecewise Exp</td>
+<td><code>&quot;ph_pwexp&quot;</code></td>
+<td><code>rates = c(r1,r2,...)</code>, <code>cuts = c(...)</code></td>
+<td>Segment-specific hazard is <code>r_s * exp(eta)</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effects and linear predictor</strong></p>
+<p>Specify effects on the appropriate scale (AFT: log-time; PH:
+log-hazard):</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>effects = list(
+  intercept  = 0,                      # default is 0
+  treatment  = -0.25,
+  covariates = list(age = 0.01, sex = -0.2)
+  # or: formula=&quot;~ age + sex&quot;, beta=c(0.01, -0.2)
+)</code></pre>
+</details>
+<blockquote>
+<p><code>effects$covariates</code> must be a <strong>named list</strong>
+(e.g., <code>list(age=0.01)</code>), not a named vector from
+<code>c()</code>.</p>
+</blockquote>
+<hr />
+</div>
+<div id="censoring" class="section level1">
+<h1>Censoring</h1>
+<p>We assume a <strong>single censoring mechanism</strong> that may
+depend on observed covariates (but not on the unobserved event time
+after conditioning on those covariates). Two user-facing modes are
+supported:</p>
+<table>
+<colgroup>
+<col width="4%" />
+<col width="43%" />
+<col width="51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Fields</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&quot;target_overall&quot;</code></td>
+<td><code>target</code>, <code>admin_time</code></td>
+<td>Finds an exponential random-censoring rate so the overall censoring
+fraction is approximately <code>target</code>, with an administrative
+floor at <code>admin_time</code> (if provided).</td>
+</tr>
+<tr class="even">
+<td><code>&quot;explicit&quot;</code></td>
+<td>Any of: <code>administrative = list(time=...)</code>;
+<code>random = list(dist=&quot;exponential&quot;, params=list(rate=...))</code>;
+<code>dependent = list(formula=&quot;~ ...&quot;, base=..., beta=c(...))</code></td>
+<td>Compose administrative, random, and
+<strong>covariate-dependent</strong> censoring directly. The
+<code>dependent</code> block defines a covariate-dependent
+<strong>log-rate</strong> model; it does <strong>not</strong> denote
+competing risks.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note.</strong> No cause-specific or competing-risk censoring
+is generated here; the simulator’s <code>dependent</code> option is
+strictly <strong>covariate-dependent</strong> censoring under a single
+mechanism.</p>
+</blockquote>
+<div id="examples" class="section level2">
+<h2>Examples</h2>
+<div id="target-overall-censoring" class="section level3">
+<h3>Target overall censoring</h3>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>cz_target &lt;- list(
+  mode        = &quot;target_overall&quot;,
+  target      = 0.25,   # desired overall censoring fraction
+  admin_time  = 36      # optional administrative cutoff (same units as event time)
+)</code></pre>
+</details>
+</div>
+<div id="explicit-mix-administrative-random" class="section level3">
+<h3>Explicit mix (administrative + random)</h3>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>cz_explicit &lt;- list(
+  mode = &quot;explicit&quot;,
+  administrative = list(time = 36),                                      # admin cutoff
+  random         = list(dist = &quot;exponential&quot;, params = list(rate = 0.02))# random censoring
+)</code></pre>
+</details>
+</div>
+<div id="explicit-covariate-dependent-censoring" class="section level3">
+<h3>Explicit <strong>covariate-dependent</strong> censoring</h3>
+<p>The dependent block uses a <strong>log-rate</strong> model: <span class="math display">\[
+\log \lambda_c(X) = \log(b) + X^\top \beta,
+\]</span> where <code>b &gt; 0</code> is the <em>baseline rate</em>.
+Implementation uses <code>base</code> as a <strong>rate</strong>, and
+<code>beta</code> on the <strong>log-rate</strong> scale. When
+<code>base</code> is supplied, the <strong>formula must not include an
+intercept</strong>.</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>cz_dep &lt;- list(
+  mode = &quot;explicit&quot;,
+  dependent = list(
+    # sex is coded numeric 0/1 in these recipes; if yours is a factor, use I(as.numeric(sex)-1)
+    formula = &quot;~ 0 + age + sex&quot;,   # NO intercept because we use &#39;base&#39; as the rate
+    base    = 0.03,                # positive baseline rate
+    beta    = c(0.012, 0.35)       # (age, sex) on log-rate scale
+  ),
+  administrative = list(time = 48) # optional admin cutoff
+)</code></pre>
+</details>
+<blockquote>
+<p>If you prefer a log-intercept style, omit <code>base</code> and
+include an intercept in the formula and in <code>beta</code>,
+e.g. <code>formula=&quot;~ 1 + age + sex&quot;; beta=c(-3.5, 0.012, 0.35)</code>.</p>
+</blockquote>
+<hr />
+</div>
+</div>
+</div>
+<div id="using-a-censoring-recipe-inside-a-full-simulation" class="section level1">
+<h1>Using a censoring recipe inside a full simulation</h1>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code># Covariates (sex will be numeric 0/1 here)
+covs &lt;- list(
+  list(name=&quot;age&quot;, type=&quot;continuous&quot;,  dist=&quot;normal&quot;,    params=list(mean=62, sd=10)),
+  list(name=&quot;sex&quot;, type=&quot;categorical&quot;, dist=&quot;bernoulli&quot;, params=list(p=0.45))
+)
+
+# Censoring: single covariate-dependent mechanism using a positive base rate
+cz_dep &lt;- list(
+  mode = &quot;explicit&quot;,
+  dependent = list(
+    formula = &quot;~ 0 + age + sex&quot;,  # NO intercept; sex is numeric 0/1
+    base    = 0.03,               # baseline censoring rate (&gt;0)
+    beta    = c(0.012, 0.35)      # (age, sex) on log-rate scale
+  ),
+  administrative = list(time = 48)
+)
+
+# Quick sanity check (optional)
+mm   &lt;- model.matrix(~ 0 + age + sex, data.frame(age=c(50,70), sex=c(0,1)))
+rate &lt;- cz_dep$dependent$base * exp(mm %*% matrix(cz_dep$dependent$beta, ncol=1))
+stopifnot(all(rate &gt; 0 &amp; is.finite(rate)))
+
+# Recipe
+rec &lt;- list(
+  n = 300,
+  covariates = list(defs = covs),
+  treatment  = list(assignment=&quot;randomization&quot;, allocation=&quot;1:1&quot;),
+  event_time = list(
+    model    = &quot;ph_pwexp&quot;,
+    baseline = list(rates = c(0.05), cuts = numeric(0)), # exponential baseline
+    effects  = list(intercept=0, treatment=-0.3, covariates=list(age=0.01, sex=-0.2))
+  ),
+  censoring  = cz_dep,
+  seed = 2025
+)
+
+# Simulate
+dat &lt;- simulate_from_recipe(validate_recipe(rec))
+
+# Output
+knitr::kable(
+  data.frame(achieved_censoring = attr(dat, &quot;achieved_censoring&quot;)),
+  caption = &quot;Achieved censoring rate&quot;
+)</code></pre>
+</details>
+<table>
+<caption>Achieved censoring rate</caption>
+<thead>
+<tr class="header">
+<th align="right">achieved_censoring</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">0.4666667</td>
+</tr>
+</tbody>
+</table>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>knitr::kable(utils::head(dat, 8), caption = &quot;First 8 rows of simulated data&quot;)</code></pre>
+</details>
+<table>
+<caption>First 8 rows of simulated data</caption>
+<thead>
+<tr class="header">
+<th align="right">time</th>
+<th align="right">status</th>
+<th align="right">arm</th>
+<th align="right">age</th>
+<th align="right">sex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">18.7861607</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">47.80127</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="right">28.4958510</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">52.92040</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="right">17.4147421</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">70.47633</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="right">2.1688157</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">66.99463</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="right">1.9444436</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">55.62174</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="right">0.0312674</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">86.15505</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="right">31.0842017</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">76.80908</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="right">0.3933869</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">54.61018</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+<div id="worked-examples" class="section level1">
+<h1>Worked examples</h1>
+<p>We now build full recipes and call
+<code>simulate_from_recipe()</code>. We report realized censoring via
+<code>attr(dat, &quot;achieved_censoring&quot;)</code>.</p>
+<div id="example-1-aft-lognormal" class="section level2">
+<h2>Example 1 — AFT Lognormal</h2>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code># Covariates
+covs1 &lt;- list(
+  list(name=&quot;age&quot;,   type=&quot;continuous&quot;,  dist=&quot;normal&quot;,     params=list(mean=62, sd=10),
+       transform=c(&quot;center(60)&quot;,&quot;scale(10)&quot;)),
+  list(name=&quot;sex&quot;,   type=&quot;categorical&quot;, dist=&quot;bernoulli&quot;,  params=list(p=0.45)),
+  list(name=&quot;stage&quot;, type=&quot;categorical&quot;, dist=&quot;ordinal&quot;,
+       params=list(prob=c(0.3,0.5,0.2), labels=c(&quot;I&quot;,&quot;II&quot;,&quot;III&quot;))),
+  list(name=&quot;x&quot;,     type=&quot;continuous&quot;,  dist=&quot;lognormal&quot;,  params=list(meanlog=0, sdlog=0.6))
+)
+
+# Recipe
+rec1 &lt;- list(
+  n = 300,
+  covariates = list(defs = covs1),
+  treatment  = list(assignment=&quot;randomization&quot;, allocation=&quot;1:1&quot;),
+  event_time = list(model=&quot;aft_lognormal&quot;,
+                    baseline=list(mu=3.0, sigma=0.6),
+                    effects=list(intercept=0, treatment=-0.25,
+                                 covariates=list(age=0.01, sex=-0.2, x=0.05))),
+  censoring  = list(mode=&quot;target_overall&quot;, target=0.25, admin_time=36),
+  seed = 11
+)
+
+# Simulate
+dat1 &lt;- simulate_from_recipe(validate_recipe(rec1))
+
+# Display: data (first rows)
+knitr::kable(utils::head(dat1, 8), caption = &quot;Example 1 — AFT Lognormal: first 8 rows&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 1 — AFT Lognormal: first 8 rows</caption>
+<thead>
+<tr class="header">
+<th align="right">time</th>
+<th align="right">status</th>
+<th align="right">arm</th>
+<th align="right">age</th>
+<th align="right">sex</th>
+<th align="left">stage</th>
+<th align="right">x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">22.584990</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-0.9484864</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">1.0093289</td>
+</tr>
+<tr class="even">
+<td align="right">17.658806</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0.6443458</td>
+<td align="right">1</td>
+<td align="left">II</td>
+<td align="right">1.0588519</td>
+</tr>
+<tr class="odd">
+<td align="right">20.540033</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0.2119294</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">1.8124911</td>
+</tr>
+<tr class="even">
+<td align="right">7.427722</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0.1907200</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">1.2929821</td>
+</tr>
+<tr class="odd">
+<td align="right">5.884245</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-0.1023776</td>
+<td align="right">1</td>
+<td align="left">III</td>
+<td align="right">1.9560519</td>
+</tr>
+<tr class="even">
+<td align="right">16.663357</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0.6923550</td>
+<td align="right">1</td>
+<td align="left">III</td>
+<td align="right">0.6415970</td>
+</tr>
+<tr class="odd">
+<td align="right">18.282139</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-0.4027196</td>
+<td align="right">1</td>
+<td align="left">II</td>
+<td align="right">0.2898592</td>
+</tr>
+<tr class="even">
+<td align="right">25.896230</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">-0.4822765</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">0.3896278</td>
+</tr>
+</tbody>
+</table>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>
+# Display: key attributes (compact)
+attr_tbl1 &lt;- data.frame(
+  attribute = c(&quot;achieved_censoring&quot;, &quot;n_rows&quot;, &quot;n_cols&quot;, &quot;class&quot;),
+  value = c(
+    as.character(attr(dat1, &quot;achieved_censoring&quot;)),
+    nrow(dat1),
+    ncol(dat1),
+    paste(class(dat1), collapse = &quot;, &quot;)
+  )
+)
+knitr::kable(attr_tbl1, caption = &quot;Example 1 — Attributes&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 1 — Attributes</caption>
+<thead>
+<tr class="header">
+<th align="left">attribute</th>
+<th align="left">value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">achieved_censoring</td>
+<td align="left">0.216666666666667</td>
+</tr>
+<tr class="even">
+<td align="left">n_rows</td>
+<td align="left">300</td>
+</tr>
+<tr class="odd">
+<td align="left">n_cols</td>
+<td align="left">7</td>
+</tr>
+<tr class="even">
+<td align="left">class</td>
+<td align="left">data.frame</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="example-2-aft-weibull" class="section level2">
+<h2>Example 2 — AFT Weibull</h2>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code># Start from Example 1 and tweak the event-time engine
+rec2 &lt;- rec1
+rec2$event_time &lt;- list(
+  model    = &quot;aft_weibull&quot;,
+  baseline = list(shape=1.3, scale=12),
+  effects  = list(intercept=0, treatment=-0.20, covariates=list(age=0.008, x=0.04))
+)
+
+dat2 &lt;- simulate_from_recipe(validate_recipe(rec2), seed=12)
+
+# Display: data (first rows)
+knitr::kable(utils::head(dat2, 8), caption = &quot;Example 2 — AFT Weibull: first 8 rows&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 2 — AFT Weibull: first 8 rows</caption>
+<thead>
+<tr class="header">
+<th align="right">time</th>
+<th align="right">status</th>
+<th align="right">arm</th>
+<th align="right">age</th>
+<th align="right">sex</th>
+<th align="left">stage</th>
+<th align="right">x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">0.8767022</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0.1684122</td>
+<td align="right">0</td>
+<td align="left">I</td>
+<td align="right">1.2786805</td>
+</tr>
+<tr class="even">
+<td align="right">3.7917670</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">-0.3638602</td>
+<td align="right">0</td>
+<td align="left">III</td>
+<td align="right">0.6734713</td>
+</tr>
+<tr class="odd">
+<td align="right">5.3436817</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-0.0695371</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">1.7285599</td>
+</tr>
+<tr class="even">
+<td align="right">8.2146778</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-0.2834247</td>
+<td align="right">1</td>
+<td align="left">II</td>
+<td align="right">0.8830733</td>
+</tr>
+<tr class="odd">
+<td align="right">16.3483547</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">1.2408825</td>
+<td align="right">0</td>
+<td align="left">III</td>
+<td align="right">1.9996407</td>
+</tr>
+<tr class="even">
+<td align="right">8.5485716</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">2.1120583</td>
+<td align="right">1</td>
+<td align="left">I</td>
+<td align="right">2.1527826</td>
+</tr>
+<tr class="odd">
+<td align="right">6.0849117</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">2.1253492</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">1.7435251</td>
+</tr>
+<tr class="even">
+<td align="right">7.6357950</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0.9624655</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">0.9642604</td>
+</tr>
+</tbody>
+</table>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>
+# Display: key attributes (compact)
+attr_tbl2 &lt;- data.frame(
+  attribute = c(&quot;achieved_censoring&quot;, &quot;n_rows&quot;, &quot;n_cols&quot;, &quot;class&quot;),
+  value = c(
+    as.character(attr(dat2, &quot;achieved_censoring&quot;)),
+    nrow(dat2),
+    ncol(dat2),
+    paste(class(dat2), collapse = &quot;, &quot;)
+  )
+)
+knitr::kable(attr_tbl2, caption = &quot;Example 2 — Attributes&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 2 — Attributes</caption>
+<thead>
+<tr class="header">
+<th align="left">attribute</th>
+<th align="left">value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">achieved_censoring</td>
+<td align="left">0.226666666666667</td>
+</tr>
+<tr class="even">
+<td align="left">n_rows</td>
+<td align="left">300</td>
+</tr>
+<tr class="odd">
+<td align="left">n_cols</td>
+<td align="left">7</td>
+</tr>
+<tr class="even">
+<td align="left">class</td>
+<td align="left">data.frame</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="example-3-ph-exponential-single-segment" class="section level2">
+<h2>Example 3 — PH Exponential (single segment)</h2>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>rec3 &lt;- list(
+  n = 400,
+  covariates = list(defs = covs1),
+  treatment  = list(assignment=&quot;randomization&quot;, allocation=&quot;1:1&quot;),
+  event_time = list(
+    model    = &quot;ph_pwexp&quot;,
+    baseline = list(rates = c(0.05), cuts = numeric(0)),
+    effects  = list(intercept=0, treatment=-0.3, covariates=list(age=0.01, x=0.03))
+  ),
+  censoring  = list(mode=&quot;target_overall&quot;, target=0.20, admin_time=30),
+  seed = 13
+)
+
+dat3 &lt;- simulate_from_recipe(validate_recipe(rec3))
+
+# Display: data (first rows)
+knitr::kable(utils::head(dat3, 8), caption = &quot;Example 3 — PH Exponential: first 8 rows&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 3 — PH Exponential: first 8 rows</caption>
+<thead>
+<tr class="header">
+<th align="right">time</th>
+<th align="right">status</th>
+<th align="right">arm</th>
+<th align="right">age</th>
+<th align="right">sex</th>
+<th align="left">stage</th>
+<th align="right">x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">22.4112596</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">1.903383</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">1.0272998</td>
+</tr>
+<tr class="even">
+<td align="right">1.2157570</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1.551547</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">1.1600019</td>
+</tr>
+<tr class="odd">
+<td align="right">16.3664550</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-0.256743</td>
+<td align="right">1</td>
+<td align="left">II</td>
+<td align="right">1.0494973</td>
+</tr>
+<tr class="even">
+<td align="right">30.0000000</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1.923054</td>
+<td align="right">0</td>
+<td align="left">II</td>
+<td align="right">0.9904563</td>
+</tr>
+<tr class="odd">
+<td align="right">7.2081849</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-1.782442</td>
+<td align="right">1</td>
+<td align="left">III</td>
+<td align="right">0.5716505</td>
+</tr>
+<tr class="even">
+<td align="right">24.0173726</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">1.696357</td>
+<td align="right">0</td>
+<td align="left">III</td>
+<td align="right">0.5826786</td>
+</tr>
+<tr class="odd">
+<td align="right">0.6726071</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1.067309</td>
+<td align="right">1</td>
+<td align="left">I</td>
+<td align="right">1.9916004</td>
+</tr>
+<tr class="even">
+<td align="right">2.9351145</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-0.084403</td>
+<td align="right">1</td>
+<td align="left">II</td>
+<td align="right">1.6589311</td>
+</tr>
+</tbody>
+</table>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>
+# Display: a small summary + attributes
+summ3 &lt;- data.frame(
+  Metric = c(&quot;n&quot;, &quot;Events&quot;, &quot;Censoring rate&quot;, &quot;Mean time&quot;, &quot;Median time&quot;),
+  Value  = c(nrow(dat3),
+             sum(dat3$status == 1, na.rm = TRUE),
+             round(mean(dat3$status == 0, na.rm = TRUE), 3),
+             round(mean(dat3$time,   na.rm = TRUE), 2),
+             round(stats::median(dat3$time, na.rm = TRUE), 2))
+)
+knitr::kable(summ3, caption = &quot;Example 3 — Summary&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 3 — Summary</caption>
+<thead>
+<tr class="header">
+<th align="left">Metric</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">n</td>
+<td align="right">400.000</td>
+</tr>
+<tr class="even">
+<td align="left">Events</td>
+<td align="right">289.000</td>
+</tr>
+<tr class="odd">
+<td align="left">Censoring rate</td>
+<td align="right">0.278</td>
+</tr>
+<tr class="even">
+<td align="left">Mean time</td>
+<td align="right">16.340</td>
+</tr>
+<tr class="odd">
+<td align="left">Median time</td>
+<td align="right">14.910</td>
+</tr>
+</tbody>
+</table>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>
+attr_tbl3 &lt;- data.frame(
+  attribute = c(&quot;achieved_censoring&quot;, &quot;n_rows&quot;, &quot;n_cols&quot;, &quot;class&quot;),
+  value = c(
+    as.character(attr(dat3, &quot;achieved_censoring&quot;)),
+    nrow(dat3),
+    ncol(dat3),
+    paste(class(dat3), collapse = &quot;, &quot;)
+  )
+)
+knitr::kable(attr_tbl3, caption = &quot;Example 3 — Attributes&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 3 — Attributes</caption>
+<thead>
+<tr class="header">
+<th align="left">attribute</th>
+<th align="left">value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">achieved_censoring</td>
+<td align="left">0.2775</td>
+</tr>
+<tr class="even">
+<td align="left">n_rows</td>
+<td align="left">400</td>
+</tr>
+<tr class="odd">
+<td align="left">n_cols</td>
+<td align="left">7</td>
+</tr>
+<tr class="even">
+<td align="left">class</td>
+<td align="left">data.frame</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="example-4-ph-piecewise-exponential-multi-segment" class="section level2">
+<h2>Example 4 — PH Piecewise Exponential (multi-segment)</h2>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>rec4 &lt;- list(
+  n = 500,
+  covariates = list(defs = list(
+    list(name=&quot;age&quot;, type=&quot;continuous&quot;,  dist=&quot;normal&quot;,    params=list(mean=60, sd=8)),
+    list(name=&quot;sex&quot;, type=&quot;categorical&quot;, dist=&quot;bernoulli&quot;, params=list(p=0.5)),
+    list(name=&quot;x&quot;,   type=&quot;continuous&quot;,  dist=&quot;lognormal&quot;, params=list(meanlog=0, sdlog=0.5))
+  )),
+  treatment  = list(assignment=&quot;randomization&quot;, allocation=&quot;1:1&quot;),
+  event_time = list(
+    model    = &quot;ph_pwexp&quot;,
+    baseline = list(rates=c(0.10, 0.06, 0.03), cuts=c(6, 18)),
+    effects  = list(intercept=0, treatment=-0.4, covariates=list(age=0.01, x=0.03))
+  ),
+  censoring  = list(mode=&quot;target_overall&quot;, target=0.25, admin_time=30),
+  seed = 123
+)
+
+dat4 &lt;- simulate_from_recipe(validate_recipe(rec4))
+
+# Display: data (first rows)
+knitr::kable(utils::head(dat4, 8), caption = &quot;Example 4 — PH Piecewise Exponential (multi-segment): first 8 rows&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 4 — PH Piecewise Exponential (multi-segment): first 8
+rows</caption>
+<thead>
+<tr class="header">
+<th align="right">time</th>
+<th align="right">status</th>
+<th align="right">arm</th>
+<th align="right">age</th>
+<th align="right">sex</th>
+<th align="right">x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">1.8844656</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">62.78288</td>
+<td align="right">0</td>
+<td align="right">1.1852957</td>
+</tr>
+<tr class="even">
+<td align="right">0.1803433</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">52.52264</td>
+<td align="right">0</td>
+<td align="right">0.4197519</td>
+</tr>
+<tr class="odd">
+<td align="right">30.0000000</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">72.74434</td>
+<td align="right">0</td>
+<td align="right">2.1693298</td>
+</tr>
+<tr class="even">
+<td align="right">21.2203789</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">72.03558</td>
+<td align="right">0</td>
+<td align="right">2.9706366</td>
+</tr>
+<tr class="odd">
+<td align="right">3.1738917</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">54.10477</td>
+<td align="right">0</td>
+<td align="right">1.3775195</td>
+</tr>
+<tr class="even">
+<td align="right">2.4408164</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">59.40696</td>
+<td align="right">0</td>
+<td align="right">0.3945189</td>
+</tr>
+<tr class="odd">
+<td align="right">2.1540147</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">64.18567</td>
+<td align="right">1</td>
+<td align="right">0.8663525</td>
+</tr>
+<tr class="even">
+<td align="right">1.9268445</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">66.97149</td>
+<td align="right">1</td>
+<td align="right">0.7599901</td>
+</tr>
+</tbody>
+</table>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>
+# Display: summary + attributes
+summ4 &lt;- data.frame(
+  Metric = c(&quot;n&quot;, &quot;Events&quot;, &quot;Censoring rate&quot;, &quot;Mean time&quot;, &quot;Median time&quot;),
+  Value  = c(nrow(dat4),
+             sum(dat4$status == 1, na.rm = TRUE),
+             round(mean(dat4$status == 0, na.rm = TRUE), 3),
+             round(mean(dat4$time,   na.rm = TRUE), 2),
+             round(stats::median(dat4$time, na.rm = TRUE), 2))
+)
+knitr::kable(summ4, caption = &quot;Example 4 — Summary&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 4 — Summary</caption>
+<thead>
+<tr class="header">
+<th align="left">Metric</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">n</td>
+<td align="right">500.00</td>
+</tr>
+<tr class="even">
+<td align="left">Events</td>
+<td align="right">370.00</td>
+</tr>
+<tr class="odd">
+<td align="left">Censoring rate</td>
+<td align="right">0.26</td>
+</tr>
+<tr class="even">
+<td align="left">Mean time</td>
+<td align="right">6.65</td>
+</tr>
+<tr class="odd">
+<td align="left">Median time</td>
+<td align="right">4.02</td>
+</tr>
+</tbody>
+</table>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>
+attr_tbl4 &lt;- data.frame(
+  attribute = c(&quot;achieved_censoring&quot;, &quot;n_rows&quot;, &quot;n_cols&quot;, &quot;class&quot;),
+  value = c(
+    as.character(attr(dat4, &quot;achieved_censoring&quot;)),
+    nrow(dat4),
+    ncol(dat4),
+    paste(class(dat4), collapse = &quot;, &quot;)
+  )
+)
+knitr::kable(attr_tbl4, caption = &quot;Example 4 — Attributes&quot;)</code></pre>
+</details>
+<table>
+<caption>Example 4 — Attributes</caption>
+<thead>
+<tr class="header">
+<th align="left">attribute</th>
+<th align="left">value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">achieved_censoring</td>
+<td align="left">0.26</td>
+</tr>
+<tr class="even">
+<td align="left">n_rows</td>
+<td align="left">500</td>
+</tr>
+<tr class="odd">
+<td align="left">n_cols</td>
+<td align="left">6</td>
+</tr>
+<tr class="even">
+<td align="left">class</td>
+<td align="left">data.frame</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div id="generate-data-based-on-formula-event-censoring" class="section level1">
+<h1>Generate data based on formula (event &amp; censoring)</h1>
+<p>This example uses <code>~</code> formulas for both event-time
+covariate effects and covariate-dependent censoring. We keep the
+treatment effect as a separate scalar to avoid design ambiguity.</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code># Covariates (sex numeric 0/1)
+covs_f &lt;- list(
+  list(name=&quot;age&quot;, type=&quot;continuous&quot;,  dist=&quot;normal&quot;,    params=list(mean=62, sd=10)),
+  list(name=&quot;sex&quot;, type=&quot;categorical&quot;, dist=&quot;bernoulli&quot;, params=list(p=0.45))
+)
+
+trt_f &lt;- list(assignment=&quot;randomization&quot;, allocation=&quot;1:1&quot;)
+
+# Event-time engine: AFT lognormal with formula-based covariate effects
+evt_f &lt;- list(
+  model    = &quot;aft_lognormal&quot;,
+  baseline = list(mu = 3.1, sigma = 0.55),
+  effects  = list(
+    treatment  = -0.25,                 # effect of treatment (log-time scale)
+    formula    = &quot;~ 0 + age + sex&quot;,     # covariate effects via formula (no intercept)
+    beta       = c(0.010, -0.20)        # (age, sex) -- match order in formula
+  )
+)
+
+# Censoring: covariate-dependent via log-rate model (single mechanism)
+cz_f &lt;- list(
+  mode = &quot;explicit&quot;,
+  dependent = list(
+    formula = &quot;~ 0 + age + sex&quot;,  # NO intercept; sex numeric 0/1
+    base    = 0.03,               # positive rate
+    beta    = c(0.012, 0.35)      # (age, sex) on log-rate scale
+  ),
+  administrative = list(time = 48)  # optional admin cutoff
+)
+
+# Full recipe
+rec_f &lt;- list(
+  n = 350,
+  covariates = list(defs = covs_f),
+  treatment  = trt_f,
+  event_time = evt_f,
+  censoring  = cz_f,
+  seed = 777
+)
+
+# Simulate
+dat_f &lt;- simulate_from_recipe(validate_recipe(rec_f))
+
+# Display
+knitr::kable(
+  data.frame(achieved_censoring = attr(dat_f, &quot;achieved_censoring&quot;)),
+  caption = &quot;Achieved censoring rate (formula-based example)&quot;
+)</code></pre>
+</details>
+<table>
+<caption>Achieved censoring rate (formula-based example)</caption>
+<thead>
+<tr class="header">
+<th align="right">achieved_censoring</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">0.8714286</td>
+</tr>
+</tbody>
+</table>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code>knitr::kable(utils::head(dat_f, 8), caption = &quot;First 8 rows — formula-based example&quot;)</code></pre>
+</details>
+<table>
+<caption>First 8 rows — formula-based example</caption>
+<thead>
+<tr class="header">
+<th align="right">time</th>
+<th align="right">status</th>
+<th align="right">arm</th>
+<th align="right">age</th>
+<th align="right">sex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">0.7388634</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">49.95591</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="right">4.0901774</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">53.08751</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="right">7.8761496</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">62.85469</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="right">4.1360942</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">66.66486</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="right">8.6479773</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">65.48561</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="right">13.2841235</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">66.07921</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="right">6.5725020</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">71.87909</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="right">11.6268551</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">58.79355</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+<div id="batch-generation-with-metadata" class="section level1">
+<h1>Batch generation with metadata</h1>
+<p>For simulation studies, write multiple scenarios and formats
+together. The writer creates a <code>manifest.rds</code> with a
+<strong>list-column</strong> <code>meta</code> describing each dataset.
+The loader reattaches attributes when reading back.</p>
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<pre class="r"><code># Build a base recipe here (self-contained)
+base &lt;- validate_recipe(list(
+  n = 200,
+  covariates = list(defs = list(
+    list(name=&quot;age&quot;, type=&quot;continuous&quot;,  dist=&quot;normal&quot;, params=list(mean=62, sd=10)),
+    list(name=&quot;sex&quot;, type=&quot;categorical&quot;, dist=&quot;bernoulli&quot;, params=list(p=0.45)),
+    list(name=&quot;x&quot;,   type=&quot;continuous&quot;,  dist=&quot;lognormal&quot;, params=list(meanlog=0, sdlog=0.6))
+  )),
+  treatment  = list(assignment=&quot;randomization&quot;, allocation=&quot;1:1&quot;),
+  event_time = list(
+    model    = &quot;aft_weibull&quot;,
+    baseline = list(shape=1.3, scale=12),
+    effects  = list(intercept=0, treatment=-0.20, covariates=list(age=0.008, x=0.04))
+  ),
+  censoring  = list(mode=&quot;target_overall&quot;, target=0.25, admin_time=36),
+  seed = 3026
+))
+
+out_dir &lt;- file.path(tempdir(), &quot;rmstss-manifest-demo&quot;)
+unlink(out_dir, recursive = TRUE, force = TRUE)
+
+man &lt;- generate_recipe_sets(
+  base_recipe = base,
+  vary = list(n = c(200, 400),
+              &quot;event_time.effects.treatment&quot; = c(-0.15, -0.25)),
+  out_dir  = out_dir,
+  formats  = c(&quot;rds&quot;,&quot;csv&quot;),
+  n_reps   = 1,
+  seed_base = 2025
+)
+
+# Inspect the first row&#39;s compact metadata (fields only; no file paths)
+m &lt;- readRDS(file.path(out_dir, &quot;manifest.rds&quot;))
+names(m)
+ [1] &quot;scenario_id&quot;                     &quot;rep&quot;                            
+ [3] &quot;seed&quot;                            &quot;achieved_censoring&quot;             
+ [5] &quot;n&quot;                               &quot;file_txt&quot;                       
+ [7] &quot;file_csv&quot;                        &quot;file_rds&quot;                       
+ [9] &quot;file_rdata&quot;                      &quot;p__n&quot;                           
+[11] &quot;p__event_time.effects.treatment&quot; &quot;meta&quot;                           
+if (&quot;meta&quot; %in% names(m) &amp;&amp; length(m$meta[[1]]) &gt; 0) {
+  list(model = m$meta[[1]]$model,
+       baseline = m$meta[[1]]$baseline,
+       effects = m$meta[[1]]$effects,
+       achieved_censoring = m$meta[[1]]$achieved_censoring,
+       n = m$meta[[1]]$n)
+} else {
+  &quot;Manifest is minimal (older run); use rebuild_manifest() to enrich.&quot;
+}
+$model
+[1] &quot;aft_weibull&quot;
+
+$baseline
+$baseline$shape
+[1] 1.3
+
+$baseline$scale
+[1] 12
+
+
+$effects
+$effects$intercept
+[1] 0
+
+$effects$treatment
+[1] -0.15
+
+$effects$covariates
+$effects$covariates$age
+[1] 0.008
+
+$effects$covariates$x
+[1] 0.04
+
+
+
+$achieved_censoring
+[1] 0.275
+
+$n
+[1] 200
+
+# Load datasets back
+sets &lt;- load_recipe_sets(file.path(out_dir, &quot;manifest.rds&quot;))
+attr(sets[[1]]$data, &quot;achieved_censoring&quot;)
+[1] 0.275
+str(sets[[1]]$meta)
+List of 19
+ $ dataset_id        : chr &quot;sc001_r01&quot;
+ $ scenario_id       : int 1
+ $ rep               : int 1
+ $ seed_used         : int 3026
+ $ n                 : int 200
+ $ n_treat           : int 98
+ $ n_control         : int 102
+ $ event_rate        : num 0.725
+ $ achieved_censoring: num 0.275
+ $ model             : chr &quot;aft_weibull&quot;
+ $ baseline          :List of 2
+  ..$ shape: num 1.3
+  ..$ scale: num 12
+ $ effects           :List of 3
+  ..$ intercept : num 0
+  ..$ treatment : num -0.15
+  ..$ covariates:List of 2
+  .. ..$ age: num 0.008
+  .. ..$ x  : num 0.04
+ $ treatment         :List of 2
+  ..$ assignment: chr &quot;randomization&quot;
+  ..$ allocation: chr &quot;1:1&quot;
+ $ censoring         :List of 3
+  ..$ mode      : chr &quot;target_overall&quot;
+  ..$ target    : num 0.25
+  ..$ admin_time: num 36
+ $ covariates        :List of 3
+  ..$ :List of 4
+  .. ..$ name  : chr &quot;age&quot;
+  .. ..$ type  : chr &quot;continuous&quot;
+  .. ..$ dist  : chr &quot;normal&quot;
+  .. ..$ params:List of 2
+  .. .. ..$ mean: num 62
+  .. .. ..$ sd  : num 10
+  ..$ :List of 4
+  .. ..$ name  : chr &quot;sex&quot;
+  .. ..$ type  : chr &quot;categorical&quot;
+  .. ..$ dist  : chr &quot;bernoulli&quot;
+  .. ..$ params:List of 1
+  .. .. ..$ p: num 0.45
+  ..$ :List of 4
+  .. ..$ name  : chr &quot;x&quot;
+  .. ..$ type  : chr &quot;continuous&quot;
+  .. ..$ dist  : chr &quot;lognormal&quot;
+  .. ..$ params:List of 2
+  .. .. ..$ meanlog: num 0
+  .. .. ..$ sdlog  : num 0.6
+ $ allocation        : chr &quot;1:1&quot;
+ $ params            :List of 2
+  ..$ n                           : num 200
+  ..$ event_time.effects.treatment: num -0.15
+ $ files             :List of 4
+  ..$ txt  : chr NA
+  ..$ csv  : chr &quot;C:\\Users\\arnab\\AppData\\Local\\Temp\\RtmpkrcmkA/rmstss-manifest-demo/sc1_r1.csv&quot;
+  ..$ rds  : chr &quot;C:\\Users\\arnab\\AppData\\Local\\Temp\\RtmpkrcmkA/rmstss-manifest-demo/sc1_r1.rds&quot;
+  ..$ rdata: chr NA
+ $ created_at        : chr &quot;2026-04-26 15:51:24.433331&quot;</code></pre>
+</details>
+<hr />
+</div>
+<div id="reproducibility-tips" class="section level1">
+<h1>Reproducibility tips</h1>
+<p>Set <code>seed</code> in the recipe or pass <code>seed=</code> to
+<code>simulate_from_recipe()</code>.</p>
+<blockquote>
+<p><strong>Assumptions.</strong> The censoring hazard depends on
+observed covariates via a user-specified single mechanism. There are no
+competing risks. Datasets contain only <code>time</code>,
+<code>status</code>, treatment, and covariates - no dependent-censoring
+indicators.</p>
+</blockquote>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
